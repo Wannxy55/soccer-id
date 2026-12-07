@@ -9,11 +9,9 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        /* Efek pergerakan layar halus saat klik menu/tombol */
         html {
             scroll-behavior: smooth;
         }
-        
         .bg-soccer { background-color: #198754 !important; }
         .btn-soccer { background-color: #198754; color: #fff; }
         .btn-soccer:hover { background-color: #146c43; color: #fff; }
@@ -41,7 +39,7 @@
                     <li class="nav-item"><a class="nav-link text-white" href="{{ url('/') }}">Beranda</a></li>
                     <li class="nav-item"><a class="nav-link text-white" href="#lapangan">Lapangan</a></li>
                     <li class="nav-item"><a class="nav-link text-white" href="#cara-booking">Cara Booking</a></li>
-                    
+
                     @auth
                         <li class="nav-item dropdown ms-lg-3">
                             <a class="nav-link dropdown-toggle btn btn-outline-light text-white px-3" href="#" role="button" data-bs-toggle="dropdown">
@@ -79,13 +77,21 @@
     <!-- Footer -->
     <footer class="bg-dark text-white py-4 mt-5">
         <div class="container text-center text-md-start">
-            <div class="row">
-                <div class="col-md-6 mb-3">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-3 mb-md-0">
                     <h5 class="fw-bold"><i class="fa-solid fa-futbol text-success me-2"></i>soccer.id</h5>
-                    <p class="small text-secondary">Sistem Reservasi Lapangan Sepak Bola & Mini Soccer Online Terpercaya.</p>
+                    <p class="small text-secondary mb-0">Sistem Reservasi Lapangan Sepak Bola & Mini Soccer Online Terpercaya.</p>
                 </div>
                 <div class="col-md-6 text-md-end">
-                    <p class="small text-secondary">&copy; {{ date('Y') }} soccer.id - Project Akhir RPL SMK. All rights reserved.</p>
+                    <div class="small mb-2">
+                        <a href="mailto:admin@soccer.id" class="text-white text-decoration-none me-3">
+                            <i class="fa-solid fa-envelope text-success me-1"></i> admin@soccer.id
+                        </a>
+                        <a href="https://wa.me/6281234567890" target="_blank" class="text-white text-decoration-none">
+                            <i class="fa-solid fa-phone text-success me-1"></i> +62 812-3456-7890
+                        </a>
+                    </div>
+                    <p class="small text-secondary mb-0">&copy; {{ date('Y') }} soccer.id - Project Akhir RPL SMK. All rights reserved.</p>
                 </div>
             </div>
         </div>

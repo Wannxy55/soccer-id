@@ -11,6 +11,7 @@ class Field extends Model
 
     protected $fillable = [
         'name',
+        'category',
         'slug',
         'type',
         'size',

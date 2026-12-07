@@ -19,6 +19,13 @@
                 <div class="mb-2"><strong>Tanggal Main:</strong> {{ $booking->booking_date }}</div>
                 <div class="mb-2"><strong>Jam Mulai:</strong> {{ substr($booking->start_time, 0, 5) }} WIB</div>
                 <div class="mb-2"><strong>Durasi:</strong> {{ $booking->duration }} Jam</div>
+                <div class="mb-2">
+                    <strong>Metode Pembayaran:</strong>
+                    {{ $booking->payment->paymentMethod->name ?? '-' }}
+                    @if(!empty($booking->payment->paymentMethod->account_number))
+                        ({{ $booking->payment->paymentMethod->account_number }})
+                    @endif
+                </div>
                 <div class="mb-2"><strong>Total Bayar:</strong> <span class="text-success fw-bold fs-5">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</span></div>
                 <div class="mb-3">
                     <strong>Status:</strong>
@@ -57,8 +64,19 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
                 <h5 class="fw-bold text-dark mb-3">Bukti Pembayaran</h5>
                 <hr>
-                @if($booking->payment_proof)
-                    <img src="{{ asset('storage/' . $booking->payment_proof) }}" class="img-fluid rounded-3 border" style="max-height: 400px; object-fit: contain;" alt="Bukti Bayar">
+                @php
+                    $proof = $booking->payment->proof_of_payment
+                        ?? $booking->proof_of_payment
+                        ?? $booking->payment_proof
+                        ?? null;
+                    $cleanProof = $proof ? preg_replace('#^(public/|storage/)#', '', $proof) : null;
+                @endphp
+
+                @if($cleanProof)
+                    <a href="{{ asset('storage/' . $cleanProof) }}" target="_blank">
+                        <img src="{{ asset('storage/' . $cleanProof) }}" class="img-fluid rounded-3 border" style="max-height: 400px; object-fit: contain;" alt="Bukti Bayar">
+                    </a>
+                    <p class="text-muted small mt-2 mb-0">Klik gambar untuk memperbesar</p>
                 @else
                     <div class="py-5 text-muted">
                         <i class="fa-solid fa-receipt fs-1 mb-2"></i>

@@ -7,9 +7,14 @@
             <h3 class="fw-bold text-success mb-1">Dashboard Panel Admin</h3>
             <p class="text-muted mb-0">Ringkasan performa penyewaan lapangan <strong>soccer.id</strong></p>
         </div>
-        <a href="{{ route('admin.bookings.create') }}" class="btn btn-success fw-bold shadow-sm rounded-3">
-            <i class="fa-solid fa-plus me-1"></i> Booking Walk-in
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.fields.index') }}" class="btn btn-outline-success fw-bold shadow-sm rounded-3">
+                <i class="fa-solid fa-futbol me-1"></i> Kelola Lapangan
+            </a>
+            <a href="{{ route('admin.bookings.create') }}" class="btn btn-success fw-bold shadow-sm rounded-3">
+                <i class="fa-solid fa-plus me-1"></i> Booking Walk-in
+            </a>
+        </div>
     </div>
 
     <!-- Cards Statistik Real-Time -->
@@ -85,7 +90,11 @@
                     <tbody>
                         @forelse($recentBookings as $b)
                         <tr>
-                            <td class="ps-4 fw-bold text-success">{{ $b->booking_code }}</td>
+                            <td class="ps-4 fw-bold">
+                                <a href="{{ route('admin.bookings.show', $b->id) }}" class="text-success text-decoration-none">
+                                    {{ $b->booking_code }}
+                                </a>
+                            </td>
                             <td>{{ $b->user->name ?? 'Walk-in' }}</td>
                             <td>{{ $b->field->name }}</td>
                             <td>{{ date('d M Y', strtotime($b->booking_date)) }} ({{ date('H:i', strtotime($b->start_time)) }})</td>
